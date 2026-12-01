@@ -1,0 +1,26 @@
+server:
+  # read X-Forwarded-For only from trusted internal proxies
+  forward-headers-strategy: native
+
+spring:
+  application:
+    name: gym
+  # local dev: read values from .env if it exists
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
+
+security:
+  jwt:
+    # base64, at least 32 bytes: openssl rand -base64 32
+    secret: ${JWT_SECRET}
+    expiration: 15m
